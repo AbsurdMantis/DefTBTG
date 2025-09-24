@@ -14,14 +14,14 @@ public partial class ClienteAdd : ContentPage
         viewModel = ViewModel;
     }
 
-    private void SaveCliente_Clicked(object sender, EventArgs e)
+    private async void SaveCliente_Clicked(object sender, EventArgs e)
     {
         Cliente newCliente = new() { Name = ent_name.Text, LastName = ent_lastName.Text, Age = ent_Age.Text, Adress = ent_address.Text };
-        viewModel.Clientes.Add(newCliente);
+        await App.DB.Create(newCliente);
     }
 
-    private void CancelCliente_Clicked(object sender, EventArgs e)
+    private async void CancelCliente_Clicked(object sender, EventArgs e)
     {
-
+        await Navigation.PushAsync(new MainPage(viewModel));
     }
 }

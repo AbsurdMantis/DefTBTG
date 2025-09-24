@@ -16,7 +16,9 @@
             <CollectionView
                 x:Name="listaCliente"
                 Margin="10"
-                HorizontalOptions="Center">
+                HorizontalOptions="Center"
+                SelectionChanged="listaCliente_SelectionChanged"
+                SelectionMode="Single">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:Cliente">
                         <Grid ColumnDefinitions="*,*,*,3*">

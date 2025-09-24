@@ -16,9 +16,21 @@ namespace DefTBTG
             listaCliente.ItemsSource = ViewModel.Clientes;
         }
 
+        protected async override void OnAppearing()
+        {
+            base.OnAppearing();
+            await viewModel.GetClientes();
+
+        }
+
         private async void AddButton_Clicked(object sender, EventArgs e)
         {
             await Navigation.PushAsync(new ClienteAdd(viewModel));
+
+        }
+
+        private void listaCliente_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
 
         }
     }

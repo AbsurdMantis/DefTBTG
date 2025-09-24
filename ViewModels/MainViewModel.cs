@@ -5,21 +5,26 @@ namespace DefTBTG.ViewModels
 {
     public class MainViewModel : BaseViewModel
     {
-        public ObservableCollection<Cliente> Clientes { get; set; }
+        private ObservableCollection<Cliente> _clientes;
+        public ObservableCollection<Cliente> Clientes
+        {
+            get => _clientes;
+            set
+            {
+                _clientes = value;
+                OnPropertyChanged(nameof(Clientes)); // Notifica a UI que a propriedade 'Clientes' mudou
+            }
+        }
 
         public MainViewModel()
         {
             Clientes = new ObservableCollection<Cliente>();
         }
 
-        public ObservableCollection<Cliente> GetClientes()
+        public async Task GetClientes()
         {
-            return new ObservableCollection<Cliente>
-            {
-                new() { Name = "Roberto", LastName = "Carlos", Adress = "Av. D", Age = "21" },
-                new() { Name = "Roberto", LastName = "Carlos", Adress = "Av. D", Age = "21" },
-                new() { Name = "Roberto", LastName = "Carlos", Adress = "Av. D", Age = "21" }
-            };
+            var clientList = await App.DB.GetAll();
+            Clientes = new ObservableCollection<Cliente>(clientList);
         }
     }
 }
