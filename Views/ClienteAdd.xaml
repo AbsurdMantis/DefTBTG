@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DefTBTG.Views.ClienteAdd"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ClienteAdd">
+    <Grid ColumnDefinitions="*, 2*" RowDefinitions="*, *, *, *, 2*">
+        <Label
+            Grid.Row="0"
+            Grid.Column="0"
+            Text="Nome:" />
+        <Entry
+            x:Name="ent_name"
+            Grid.Row="0"
+            Grid.Column="1"
+            Placeholder="Digite seu nome" />
+
+        <Label
+            Grid.Row="1"
+            Grid.Column="0"
+            Text="Sobrenome:" />
+        <Entry
+            x:Name="ent_lastName"
+            Grid.Row="1"
+            Grid.Column="1"
+            Placeholder="Digite seu sobrenome" />
+
+        <Label
+            Grid.Row="2"
+            Grid.Column="0"
+            Text="Idade:" />
+        <Entry
+            x:Name="ent_Age"
+            Grid.Row="2"
+            Grid.Column="1"
+            Keyboard="Numeric"
+            Placeholder="Digite sua idade" />
+
+        <Label
+            Grid.Row="3"
+            Grid.Column="0"
+            Text="Endereço:" />
+        <Entry
+            x:Name="ent_address"
+            Grid.Row="3"
+            Grid.Column="1"
+            Placeholder="Digite seu endereço completo" />
+
+        <Button
+            x:Name="SaveCliente"
+            Grid.Row="4"
+            Grid.Column="0"
+            Clicked="SaveCliente_Clicked"
+            Text="Adicionar" />
+
+        <Button
+            x:Name="CancelCliente"
+            Grid.Row="4"
+            Grid.Column="1"
+            Clicked="CancelCliente_Clicked"
+            Text="Cancelar" />
+
+
+    </Grid>
+</ContentPage>

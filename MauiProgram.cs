@@ -1,4 +1,5 @@
 ﻿using DefTBTG.ViewModels;
+using DefTBTG.Views;
 using Microsoft.Extensions.Logging;
 
 namespace DefTBTG
@@ -20,6 +21,7 @@ namespace DefTBTG
             builder.Logging.AddDebug();
 #endif
             builder.Services.AddSingleton<MainPage>();
+            builder.Services.AddTransient<ClienteAdd>();
             builder.Services.AddSingleton<MainViewModel>();
 
             return builder.Build();

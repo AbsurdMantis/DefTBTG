@@ -16,9 +16,9 @@ namespace DefTBTG.ViewModels
         {
             return new ObservableCollection<Cliente>
             {
-                new() { Name = "Roberto", LastName = "Carlos", Adress = "Av. D", Age = 21 },
-                new() { Name = "Roberto", LastName = "Carlos", Adress = "Av. D", Age = 21 },
-                new() { Name = "Roberto", LastName = "Carlos", Adress = "Av. D", Age = 21 }
+                new() { Name = "Roberto", LastName = "Carlos", Adress = "Av. D", Age = "21" },
+                new() { Name = "Roberto", LastName = "Carlos", Adress = "Av. D", Age = "21" },
+                new() { Name = "Roberto", LastName = "Carlos", Adress = "Av. D", Age = "21" }
             };
         }
     }

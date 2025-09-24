@@ -5,9 +5,18 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:models="clr-namespace:DefTBTG.Models">
 
-    <Grid>
-        <ScrollView>
-            <CollectionView x:Name="listaCliente">
+    <Grid RowDefinitions="Auto, Auto">
+        <Grid Grid.Row="0" Margin="10">
+            <Button
+                x:Name="AddButton"
+                Clicked="AddButton_Clicked"
+                Text="Adicionar Cliente" />
+        </Grid>
+        <ScrollView Grid.Row="1">
+            <CollectionView
+                x:Name="listaCliente"
+                Margin="10"
+                HorizontalOptions="Center">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="models:Cliente">
                         <Grid ColumnDefinitions="*,*,*,3*">
