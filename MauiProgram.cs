@@ -1,4 +1,5 @@
-﻿using DefTBTG.ViewModels;
+﻿using CommunityToolkit.Maui;
+using DefTBTG.ViewModels;
 using DefTBTG.Views;
 using Microsoft.Extensions.Logging;
 
@@ -11,6 +12,7 @@ namespace DefTBTG
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

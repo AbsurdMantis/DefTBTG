@@ -12,7 +12,6 @@ public partial class ClienteAdd : ContentPage
     {
         InitializeComponent();
         viewModel = ViewModel;
-
     }
 
     private void SaveCliente_Clicked(object sender, EventArgs e)
