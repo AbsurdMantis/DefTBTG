@@ -3,7 +3,8 @@
     x:Class="DefTBTG.MainPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:models="clr-namespace:DefTBTG.Models">
+    xmlns:models="clr-namespace:DefTBTG.Models"
+    Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto, Auto">
         <Grid Grid.Row="0" Margin="10">
@@ -13,24 +14,27 @@
                 Text="Adicionar Cliente" />
         </Grid>
         <ScrollView Grid.Row="1">
-            <CollectionView
-                x:Name="listaCliente"
-                Margin="10"
-                HorizontalOptions="Center"
-                ItemsSource="{Binding Clientes}"
-                SelectionChanged="listaCliente_SelectionChanged"
-                SelectionMode="Single">
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="models:Cliente">
-                        <Grid ColumnDefinitions="*,*,*,3*">
-                            <Label Grid.Column="0" Text="{Binding Name}" />
-                            <Label Grid.Column="1" Text="{Binding LastName}" />
-                            <Label Grid.Column="2" Text="{Binding Age}" />
-                            <Label Grid.Column="3" Text="{Binding Adress}" />
-                        </Grid>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+            <Border>
+                <CollectionView
+                    x:Name="listaCliente"
+                    Margin="10"
+                    HorizontalOptions="Center"
+                    ItemsSource="{Binding Clientes}"
+                    SelectionChanged="listaCliente_SelectionChanged"
+                    SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Cliente">
+                            <Grid ColumnDefinitions="*,*,*,3*">
+                                <Label Grid.Column="0" Text="{Binding Name}" />
+                                <Label Grid.Column="1" Text="{Binding LastName}" />
+                                <Label Grid.Column="2" Text="{Binding Age}" />
+                                <Label Grid.Column="3" Text="{Binding Adress}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+
         </ScrollView>
 
     </Grid>
