@@ -4,6 +4,11 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
+    
+    <!--Meio estranho dizer no cv que trabalhou num design system e mandar um user control desses,
+    Mas me chama pra entrevista técnica e posso passar 30 min só falando disso aqui-->
+    
+    
     <Grid ColumnDefinitions="*, 2*" RowDefinitions="*, *, *, *, 2*">
         <Label
             Grid.Row="0"

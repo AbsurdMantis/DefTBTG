@@ -50,6 +50,11 @@ namespace DefTBTG
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
+
+            //Normalmente a gente segue a dupla responsabilidade de control+interface da viewmodel pra um transient
+            //só pra dividir cada regra de negócio e responsabilidade, se eu fosse fazer isso aqui pra realmente
+            //seguir o padrão de inversão de controle ia ficar muita coisa redundante pra um projeto nessa escala
+
             builder.Services.AddSingleton<MainPage>();
             builder.Services.AddTransient<ClienteAdd>();
             builder.Services.AddSingleton<MainViewModel>();

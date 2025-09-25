@@ -14,7 +14,6 @@ namespace DefTBTG
             InitializeComponent();
             viewModel = ViewModel;
             BindingContext = ViewModel;
-            BindingContext = ViewModel;
         }
 
         protected async override void OnAppearing()
@@ -31,6 +30,9 @@ namespace DefTBTG
 
         }
 
+        //aqui foi tudo quick and dirty, o mesmo vale pro resto da codebase mas o ideal não seria
+        //colocar tantas responsabilidades nesse evento principalmente pq ele trigga em
+        //situações além de um select(deselect, interação com troca de foco, etc)
         private async void listaCliente_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
 
@@ -41,6 +43,10 @@ namespace DefTBTG
                 return;
             }
 
+            //Outra coisa, normalmente sempre pretira o uso de popups pra algo como um componente custom, ou uma
+            //window, normalmente esses componentes não conseguem segurar nenhuma responsabilidade
+            //adicional por isso que em outras frameworks usamos uma nova window com helper interop pra parecer um
+            //popup. Creio que por isso que o Community toolkit fez o popup deles pra Maui
             string fullname = string.Concat(viewModel.SelectedCliente.Name, " ", viewModel.SelectedCliente.LastName);
             string action = await DisplayActionSheet($"Ações para Cliente: {fullname}", "Cancel", null, "Editar", "Apagar");
 

@@ -6,7 +6,9 @@ namespace DefTBTG.ViewModels
 {
     public class MainViewModel : BaseViewModel
     {
-
+        //Aqui era suposto ter uma regra de negócio só pra tratação de input usando o
+        //observable validator pra não permitir o input de caixa vazia muito menos o string nas
+        //idades
 
         private ObservableCollection<Cliente> _clientes;
         public ObservableCollection<Cliente> Clientes
