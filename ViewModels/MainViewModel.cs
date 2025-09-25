@@ -12,7 +12,21 @@ namespace DefTBTG.ViewModels
             set
             {
                 _clientes = value;
-                OnPropertyChanged(nameof(Clientes)); // Notifica a UI que a propriedade 'Clientes' mudou
+                OnPropertyChanged(nameof(Clientes));
+            }
+        }
+
+        private Cliente _selectedCliente;
+        public Cliente SelectedCliente
+        {
+            get
+            {
+                return _selectedCliente;
+            }
+            set
+            {
+                _selectedCliente = value;
+                OnPropertyChanged(nameof(SelectedCliente));
             }
         }
 

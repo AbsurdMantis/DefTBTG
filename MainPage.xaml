@@ -17,6 +17,7 @@
                 x:Name="listaCliente"
                 Margin="10"
                 HorizontalOptions="Center"
+                ItemsSource="{Binding Clientes}"
                 SelectionChanged="listaCliente_SelectionChanged"
                 SelectionMode="Single">
                 <CollectionView.ItemTemplate>

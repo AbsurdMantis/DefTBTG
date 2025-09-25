@@ -15,7 +15,7 @@ namespace DefTBTG
                     string path = Path.Combine(
                                   Environment.GetFolderPath(
                                   Environment.SpecialFolder.LocalApplicationData),
-                                  "cliente_db.db3");
+                                  "cliente_db1.db3");
 
                     _db = new DBHelper(path);
                 }
