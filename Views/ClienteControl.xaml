@@ -11,12 +11,12 @@
             Text="Nome:"
             VerticalTextAlignment="Center" />
         <Entry
-            x:Name="ent_name"
             Grid.Row="0"
             Grid.Column="1"
             MaximumHeightRequest="50"
             MaximumWidthRequest="400"
-            Placeholder="Digite seu nome" />
+            Placeholder="Digite seu nome"
+            Text="{Binding Name, Mode=TwoWay}" />
 
         <Label
             Grid.Row="1"
@@ -24,12 +24,12 @@
             Text="Sobrenome:"
             VerticalTextAlignment="Center" />
         <Entry
-            x:Name="ent_lastName"
             Grid.Row="1"
             Grid.Column="1"
             MaximumHeightRequest="50"
             MaximumWidthRequest="400"
-            Placeholder="Digite seu sobrenome" />
+            Placeholder="Digite seu sobrenome"
+            Text="{Binding LastName, Mode=TwoWay}" />
 
         <Label
             Grid.Row="2"
@@ -37,13 +37,13 @@
             Text="Idade:"
             VerticalTextAlignment="Center" />
         <Entry
-            x:Name="ent_Age"
             Grid.Row="2"
             Grid.Column="1"
             Keyboard="Numeric"
             MaximumHeightRequest="50"
             MaximumWidthRequest="150"
-            Placeholder="Digite sua idade" />
+            Placeholder="Digite sua idade"
+            Text="{Binding Age, Mode=TwoWay}" />
 
         <Label
             Grid.Row="3"
@@ -51,11 +51,11 @@
             Text="Endereço:"
             VerticalTextAlignment="Center" />
         <Entry
-            x:Name="ent_address"
             Grid.Row="3"
             Grid.Column="1"
             MaximumHeightRequest="50"
             MaximumWidthRequest="400"
-            Placeholder="Digite seu endereço completo" />
+            Placeholder="Digite seu endereço completo"
+            Text="{Binding Adress, Mode=TwoWay}" />
     </Grid>
 </ContentView>

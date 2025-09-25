@@ -1,4 +1,3 @@
-using DefTBTG.Models;
 using DefTBTG.ViewModels;
 
 namespace DefTBTG.Views;
@@ -12,12 +11,7 @@ public partial class ClienteAdd : ContentPage
     {
         InitializeComponent();
         viewModel = ViewModel;
-    }
-
-    private async void SaveCliente_Clicked(object sender, EventArgs e)
-    {
-        Cliente newCliente = new() { Name = ent_name.Text, LastName = ent_lastName.Text, Age = ent_Age.Text, Adress = ent_address.Text };
-        await App.DB.Create(newCliente);
+        BindingContext = viewModel;
     }
 
     private async void CancelCliente_Clicked(object sender, EventArgs e)

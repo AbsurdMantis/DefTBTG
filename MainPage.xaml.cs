@@ -26,12 +26,14 @@ namespace DefTBTG
 
         private async void AddButton_Clicked(object sender, EventArgs e)
         {
+            viewModel.ClienteEmEdicao = new Cliente();
             await Navigation.PushAsync(new ClienteAdd(viewModel));
 
         }
 
         private async void listaCliente_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+
             viewModel.SelectedCliente = (Cliente)e.CurrentSelection.FirstOrDefault();
 
             if (viewModel.SelectedCliente == null)
@@ -44,15 +46,22 @@ namespace DefTBTG
 
             if (action == "Editar")
             {
-                await Navigation.PushAsync(new ClienteEdit(viewModel));
-            }
+                viewModel.ClienteEmEdicao = new Cliente
+                {
+                    Id = viewModel.SelectedCliente.Id,
+                    Name = viewModel.SelectedCliente.Name,
+                    LastName = viewModel.SelectedCliente.LastName,
+                    Age = viewModel.SelectedCliente.Age,
+                    Adress = viewModel.SelectedCliente.Adress
+                };
 
-            if (action == "Apagar")
+                await Navigation.PushAsync(new ClienteAdd(viewModel));
+            }
+            else if (action == "Apagar")
             {
                 await App.DB.Delete(viewModel.SelectedCliente.Id);
                 viewModel.Clientes.Remove(viewModel.SelectedCliente);
             }
-
 
         }
     }
