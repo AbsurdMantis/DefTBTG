@@ -32,7 +32,13 @@ namespace DefTBTG
 
         private async void listaCliente_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            viewModel.SelectedCliente = (Cliente)e.CurrentSelection;
+            viewModel.SelectedCliente = (Cliente)e.CurrentSelection.FirstOrDefault();
+
+            if (viewModel.SelectedCliente == null)
+            {
+                return;
+            }
+
             string fullname = string.Concat(viewModel.SelectedCliente.Name, " ", viewModel.SelectedCliente.LastName);
             string action = await DisplayActionSheet($"Ações para Cliente: {fullname}", "Cancel", null, "Editar", "Apagar");
 
@@ -40,10 +46,14 @@ namespace DefTBTG
             {
                 await Navigation.PushAsync(new ClienteEdit(viewModel));
             }
-            else
+
+            if (action == "Apagar")
             {
                 await App.DB.Delete(viewModel.SelectedCliente.Id);
+                viewModel.Clientes.Remove(viewModel.SelectedCliente);
             }
+
+
         }
     }
 }

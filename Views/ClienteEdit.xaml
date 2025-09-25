@@ -13,7 +13,8 @@
             x:Name="ent_name"
             Grid.Row="0"
             Grid.Column="1"
-            Placeholder="Digite seu nome" />
+            Placeholder="Digite seu nome"
+            Text="{Binding SelectedCliente.Name}" />
 
         <Label
             Grid.Row="1"
@@ -23,7 +24,8 @@
             x:Name="ent_lastName"
             Grid.Row="1"
             Grid.Column="1"
-            Placeholder="Digite seu sobrenome" />
+            Placeholder="Digite seu sobrenome"
+            Text="{Binding SelectedCliente.LastName}" />
 
         <Label
             Grid.Row="2"
@@ -34,7 +36,8 @@
             Grid.Row="2"
             Grid.Column="1"
             Keyboard="Numeric"
-            Placeholder="Digite sua idade" />
+            Placeholder="Digite sua idade"
+            Text="{Binding SelectedCliente.Age}" />
 
         <Label
             Grid.Row="3"
@@ -44,7 +47,8 @@
             x:Name="ent_address"
             Grid.Row="3"
             Grid.Column="1"
-            Placeholder="Digite seu endereço completo" />
+            Placeholder="Digite seu endereço completo"
+            Text="{Binding SelectedCliente.Adress}" />
 
         <Button
             x:Name="UpdateCliente"

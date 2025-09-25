@@ -10,7 +10,10 @@ public partial class ClienteEdit : ContentPage
     {
         InitializeComponent();
         viewModel = ViewModel;
+        BindingContext = viewModel;
+
     }
+
 
     private void UpdateCliente_Clicked(object sender, EventArgs e)
     {
@@ -19,6 +22,11 @@ public partial class ClienteEdit : ContentPage
     }
 
     private void CancelUpdate_Clicked(object sender, EventArgs e)
+    {
+
+    }
+
+    private void DeleteCliente_Clicked(object sender, EventArgs e)
     {
 
     }

@@ -3,62 +3,81 @@
     x:Class="DefTBTG.Views.ClienteAdd"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="ClienteAdd">
+    Shell.NavBarIsVisible="False">
     <Grid ColumnDefinitions="*, 2*" RowDefinitions="*, *, *, *, 2*">
         <Label
             Grid.Row="0"
             Grid.Column="0"
-            Text="Nome:" />
+            Text="Nome:"
+            VerticalTextAlignment="Center" />
         <Entry
             x:Name="ent_name"
             Grid.Row="0"
             Grid.Column="1"
+            MaximumHeightRequest="50"
+            MaximumWidthRequest="400"
             Placeholder="Digite seu nome" />
 
         <Label
             Grid.Row="1"
             Grid.Column="0"
-            Text="Sobrenome:" />
+            Text="Sobrenome:"
+            VerticalTextAlignment="Center" />
         <Entry
             x:Name="ent_lastName"
             Grid.Row="1"
             Grid.Column="1"
+            MaximumHeightRequest="50"
+            MaximumWidthRequest="400"
             Placeholder="Digite seu sobrenome" />
 
         <Label
             Grid.Row="2"
             Grid.Column="0"
-            Text="Idade:" />
+            Text="Idade:"
+            VerticalTextAlignment="Center" />
         <Entry
             x:Name="ent_Age"
             Grid.Row="2"
             Grid.Column="1"
             Keyboard="Numeric"
+            MaximumHeightRequest="50"
+            MaximumWidthRequest="150"
             Placeholder="Digite sua idade" />
 
         <Label
             Grid.Row="3"
             Grid.Column="0"
-            Text="Endereço:" />
+            Text="Endereço:"
+            VerticalTextAlignment="Center" />
         <Entry
             x:Name="ent_address"
             Grid.Row="3"
             Grid.Column="1"
+            MaximumHeightRequest="50"
+            MaximumWidthRequest="400"
             Placeholder="Digite seu endereço completo" />
 
-        <Button
-            x:Name="SaveCliente"
-            Grid.Row="4"
-            Grid.Column="0"
-            Clicked="SaveCliente_Clicked"
-            Text="Adicionar" />
+        <HorizontalStackLayout Grid.Row="4" Grid.Column="1">
+            <Button
+                x:Name="SaveCliente"
+                Margin="20,0"
+                Clicked="SaveCliente_Clicked"
+                MaximumHeightRequest="50"
+                MaximumWidthRequest="400"
+                Text="Adicionar" />
 
-        <Button
-            x:Name="CancelCliente"
-            Grid.Row="4"
-            Grid.Column="1"
-            Clicked="CancelCliente_Clicked"
-            Text="Cancelar" />
+            <Button
+                x:Name="CancelCliente"
+                Grid.Row="4"
+                Grid.Column="1"
+                Margin="20,0"
+                Clicked="CancelCliente_Clicked"
+                MaximumHeightRequest="50"
+                MaximumWidthRequest="400"
+                Text="Cancelar" />
+        </HorizontalStackLayout>
+
 
 
     </Grid>
