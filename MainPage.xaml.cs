@@ -1,4 +1,5 @@
-﻿using DefTBTG.Models;
+﻿using DefTBTG.DTO;
+using DefTBTG.Models;
 using DefTBTG.ViewModels;
 using DefTBTG.Views;
 
@@ -25,7 +26,7 @@ namespace DefTBTG
 
         private async void AddButton_Clicked(object sender, EventArgs e)
         {
-            viewModel.ClienteEmEdicao = new Cliente();
+            viewModel.ClienteForm = new Cliente(new ClienteDTO());
             await Navigation.PushAsync(new ClienteAdd(viewModel));
 
         }
@@ -52,15 +53,7 @@ namespace DefTBTG
 
             if (action == "Editar")
             {
-                viewModel.ClienteEmEdicao = new Cliente
-                {
-                    Id = viewModel.SelectedCliente.Id,
-                    Name = viewModel.SelectedCliente.Name,
-                    LastName = viewModel.SelectedCliente.LastName,
-                    Age = viewModel.SelectedCliente.Age,
-                    Adress = viewModel.SelectedCliente.Adress
-                };
-
+                viewModel.ClienteForm = new Cliente(viewModel.SelectedCliente.toDTO());
                 await Navigation.PushAsync(new ClienteAdd(viewModel));
             }
             else if (action == "Apagar")

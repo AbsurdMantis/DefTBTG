@@ -1,4 +1,4 @@
-﻿using DefTBTG.Models;
+﻿using DefTBTG.DTO;
 using SQLite;
 
 namespace DefTBTG.Helpers
@@ -12,32 +12,32 @@ namespace DefTBTG.Helpers
         public DBHelper(string path)
         {
             _connectAsync = new SQLiteAsyncConnection(path);
-            _connectAsync.CreateTableAsync<Cliente>().Wait();
+            _connectAsync.CreateTableAsync<ClienteDTO>().Wait();
         }
 
-        public Task<int> Create(Cliente client)
+        public Task<int> Create(ClienteDTO client)
         {
             return _connectAsync.InsertAsync(client);
         }
 
-        public Task<List<Cliente>> GetAll()
+        public Task<List<ClienteDTO>> GetAll()
         {
-            return _connectAsync.Table<Cliente>().ToListAsync();
+            return _connectAsync.Table<ClienteDTO>().ToListAsync();
         }
 
-        public Task<Cliente> GetById(int id)
+        public Task<ClienteDTO> GetById(int id)
         {
-            return _connectAsync.FindAsync<Cliente>(id);
+            return _connectAsync.FindAsync<ClienteDTO>(id);
         }
 
-        public Task<int> Update(Cliente clientUpdate)
+        public Task<int> Update(ClienteDTO clientUpdate)
         {
             return _connectAsync.UpdateAsync(clientUpdate);
         }
 
         public Task<int> Delete(int id)
         {
-            return _connectAsync.DeleteAsync<Cliente>(id);
+            return _connectAsync.DeleteAsync<ClienteDTO>(id);
         }
 
 

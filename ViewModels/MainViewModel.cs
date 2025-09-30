@@ -1,14 +1,16 @@
-﻿using DefTBTG.Models;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using DefTBTG.DTO;
+using DefTBTG.Models;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 
 namespace DefTBTG.ViewModels
 {
-    public class MainViewModel : BaseViewModel
+    [ObservableObject]
+    public partial class MainViewModel
     {
-        //Aqui era suposto ter uma regra de negócio só pra tratação de input usando o
-        //observable validator pra não permitir o input de caixa vazia muito menos o string nas
-        //idades
+        [ObservableProperty]
+        private Cliente _clienteForm;
 
         private ObservableCollection<Cliente> _clientes;
         public ObservableCollection<Cliente> Clientes
@@ -35,8 +37,8 @@ namespace DefTBTG.ViewModels
             }
         }
 
-        private Cliente _clienteEmEdicao;
-        public Cliente ClienteEmEdicao
+        private ClienteDTO _clienteEmEdicao;
+        public ClienteDTO ClienteEmEdicao
         {
             get => _clienteEmEdicao;
             set
@@ -48,33 +50,41 @@ namespace DefTBTG.ViewModels
 
         public ICommand SaveClienteCommand { get; }
 
-        public MainViewModel()
-        {
-            Clientes = new ObservableCollection<Cliente>();
-            SaveClienteCommand = new Command(async () => await SaveClienteAsync());
-        }
-
         async Task SaveClienteAsync()
         {
-            if (ClienteEmEdicao.Id == 0)
+            if (!ClienteForm.Validate())
             {
-                await App.DB.Create(ClienteEmEdicao);
+                await App.Current.MainPage.DisplayAlert("Atenção", "Corrija os erros.", "OK");
+                return;
+            }
+
+            ClienteDTO clienteToSave = ClienteForm.toDTO();
+
+
+            if (clienteToSave.Id == 0)
+            {
+                await App.DB.Create(clienteToSave);
             }
             else
             {
-                await App.DB.Update(ClienteEmEdicao);
+                await App.DB.Update(clienteToSave);
             }
 
-            ClienteEmEdicao = null;
             await GetClientes();
-
             await Shell.Current.GoToAsync("..");
         }
 
         public async Task GetClientes()
         {
-            var clientList = await App.DB.GetAll();
-            Clientes = new ObservableCollection<Cliente>(clientList);
+            var clientDtoList = await App.DB.GetAll();
+            var clientViewModelList = clientDtoList.Select(dto => new Cliente(dto));
+            Clientes = new ObservableCollection<Cliente>(clientViewModelList);
+        }
+
+        public MainViewModel()
+        {
+            Clientes = new ObservableCollection<Cliente>();
+            SaveClienteCommand = new Command(async () => await SaveClienteAsync());
         }
     }
 }
